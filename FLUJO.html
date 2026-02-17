@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Flujo - Sistema de Autenticación</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+        }
+        .diagrama {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .seccion {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+            background: #f0f4ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 4px;
+        }
+        .seccion h2 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+        .seccion ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .seccion li {
+            margin: 8px 0;
+            color: #333;
+        }
+        .ruta-seguridad {
+            background: #f0fdf4;
+            border-left-color: #10b981;
+        }
+        .ruta-seguridad h2 {
+            color: #10b981;
+        }
+        .ruta-peligro {
+            background: #fef2f2;
+            border-left-color: #dc2626;
+        }
+        .ruta-peligro h2 {
+            color: #dc2626;
+        }
+        .flujo {
+            text-align: center;
+            font-size: 24px;
+            color: #666;
+            margin: 20px 0;
+        }
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        .tabla th, .tabla td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .tabla th {
+            background: #2563eb;
+            color: white;
+        }
+        .tabla tr:hover {
+            background: #f5f5f5;
+        }
+        .codigo {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .ejemplo {
+            background: #fffbeb;
+            padding: 15px;
+            border-left: 4px solid #f59e0b;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Diagrama de Flujo - Sistema de Autenticación PHP 8</h1>
+
+        <h2>Flujo de Registro</h2>
+        <div class="diagrama">
+            <div class="seccion ruta-seguridad">
+                <h2>✓ Registro Exitoso</h2>
+                <ol>
+                    <li>Usuario completa formulario</li>
+                    <li>Validación en cliente (JS)</li>
+                    <li>Validación en servidor (PHP)</li>
+                    <li>Verificar email único</li>
+                    <li>Hash de contraseña (bcrypt)</li>
+                    <li>Insertar en BD</li>
+                    <li>Mensaje de éxito</li>
+                    <li>Redirigir a login</li>
+                </ol>
+            </div>
+            <div class="seccion ruta-peligro">
+                <h2>✗ Errores Posibles</h2>
+                <ol>
+                    <li>Email inválido</li>
+                    <li>Email duplicado</li>
+                    <li>Contraseña muy corta</li>
+                    <li>Datos no coinciden</li>
+                    <li>Error en BD</li>
+                    <li>Mostrar error y reintentar</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>Flujo de Login</h2>
+        <div class="diagrama">
+            <div class="seccion ruta-seguridad">
+                <h2>✓ Login Exitoso</h2>
+                <ol>
+                    <li>Usuario introduce email/contraseña</li>
+                    <li>Validar campos requeridos</li>
+                    <li>Buscar usuario por email</li>
+                    <li>Verificar contraseña (hash)</li>
+                    <li>Crear sesión PHP</li>
+                    <li>Regenerar ID de sesión</li>
+                    <li>Registrar en BD (sesiones)</li>
+                    <li>Si "Recordarme": crear cookie segura</li>
+                    <li>Registrar en auditoría</li>
+                    <li>Redirigir a perfil</li>
+                </ol>
+            </div>
+            <div class="seccion ruta-peligro">
+                <h2>✗ Fallos de Login</h2>
+                <ol>
+                    <li>Email no encontrado</li>
+                    <li>Contraseña incorrecta</li>
+                    <li>Usuario desactivado</li>
+                    <li>Intentos excesivos (Rate Limit)</li>
+                    <li>IP bloqueada temporalmente</li>
+                    <li>Error en BD</li>
+                    <li>Registrar intento en auditoría</li>
+                    <li>Mostrar error genérico</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>Flujo de Validación de Sesión</h2>
+        <div class="flujo">
+            Usuario accede a página protegida
+            <span style="display: block; margin: 10px 0;">↓</span>
+        </div>
+
+        <div class="diagrama">
+            <div class="seccion">
+                <h3>1. Verificar Sesión</h3>
+                <ul style="padding-left: 20px;">
+                    <li>¿Existe $_SESSION['_autenticado']?</li>
+                    <li>¿Existe usuario_id?</li>
+                    <li>¿Session_id válido?</li>
+                </ul>
+            </div>
+            <div class="seccion">
+                <h3>2. Validar en BD</h3>
+                <ul style="padding-left: 20px;">
+                    <li>¿Sesión activa?</li>
+                    <li>¿Usuario aún existe?</li>
+                    <li>¿Usuario activo?</li>
+                </ul>
+            </div>
+            <div class="seccion">
+                <h3>3. Validar Seguridad</h3>
+                <ul style="padding-left: 20px;">
+                    <li>¿IP igual a la original?</li>
+                    <li>¿User-Agent igual?</li>
+                    <li>¿Sesión dentro de timeout?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flujo">
+            Todas las validaciones correctas
+            <span style="display: block; margin: 10px 0;">↓</span>
+            <span style="color: #10b981; font-weight: bold;">✓ Acceso Permitido</span>
+        </div>
+
+        <h2>Flujo de "Recordarme" (Cookie Segura)</h2>
+        <div class="diagrama">
+            <div class="seccion ruta-seguridad">
+                <h2>Crear Cookie</h2>
+                <ol>
+                    <li>Usuario marca "Recordarme"</li>
+                    <li>Generar selector random (9 bytes)</li>
+                    <li>Generar token random (32 bytes)</li>
+                    <li>Hash token con SHA256</li>
+                    <li>Guardar selector + hash en BD</li>
+                    <li>Crear cookie: selector:token</li>
+                    <li>Cookie válida 30 días</li>
+                    <li>HttpOnly, Secure, SameSite</li>
+                </ol>
+            </div>
+            <div class="seccion ruta-seguridad">
+                <h2>Validar Cookie</h2>
+                <ol>
+                    <li>Usuario visita sitio</li>
+                    <li>Buscar cookie 'remember_me'</li>
+                    <li>Extraer selector y token</li>
+                    <li>Buscar en BD por selector</li>
+                    <li>Verificar expiración</li>
+                    <li>Hash nuevo token</li>
+                    <li>Comparar con BD (hash_equals)</li>
+                    <li>Si válido: crear sesión</li>
+                    <li>Generar nuevo token</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>Flujo de Logout</h2>
+        <div class="diagrama">
+            <div class="seccion ruta-seguridad">
+                <h2>Proceso de Logout</h2>
+                <ol>
+                    <li>Usuario haz clic "Cerrar Sesión"</li>
+                    <li>Marcar sesión como inactiva en BD</li>
+                    <li>Eliminar cookie remember_me</li>
+                    <li>Eliminar variable de sesión</li>
+                    <li>Destruir sesión (session_destroy)</li>
+                    <li>Limpiar $_SESSION completamente</li>
+                    <li>Redirigir a login</li>
+                    <li>Mostrar mensaje de éxito</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>Matriz de Seguridad</h2>
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Componente</th>
+                    <th>Mecanismo de Seguridad</th>
+                    <th>Implementación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Contraseñas</strong></td>
+                    <td>Encriptación irreversible</td>
+                    <td>Password_hash() con bcrypt (costo 12)</td>
+                </tr>
+                <tr>
+                    <td><strong>Sesiones</strong></td>
+                    <td>Regeneración automática</td>
+                    <td>session_regenerate_id(true) cada 5 minutos</td>
+                </tr>
+                <tr>
+                    <td><strong>Cookies</strong></td>
+                    <td>HttpOnly + Secure + SameSite</td>
+                    <td>Atributos HTTP only, HTTPS, CSRF protection</td>
+                </tr>
+                <tr>
+                    <td><strong>Tokens</strong></td>
+                    <td>Hash SHA256 + Token Binding</td>
+                    <td>Selector + Token hasheado</td>
+                </tr>
+                <tr>
+                    <td><strong>Validación</strong></td>
+                    <td>Comparación constante</td>
+                    <td>hash_equals() para evitar timing attacks</td>
+                </tr>
+                <tr>
+                    <td><strong>IP</strong></td>
+                    <td>Validación de origen</td>
+                    <td>Captura y validación en cada sesión</td>
+                </tr>
+                <tr>
+                    <td><strong>Rate Limiting</strong></td>
+                    <td>Bloqueo temporal</td>
+                    <td>5 intentos en 15 minutos</td>
+                </tr>
+                <tr>
+                    <td><strong>Auditoría</strong></td>
+                    <td>Registro completo</td>
+                    <td>Todos los intentos con IP y navegador</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Headers de Seguridad Implementados</h2>
+        <div class="codigo">
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Referrer-Policy: strict-origin-when-cross-origin
+        </div>
+
+        <h2>Ejemplos de Uso</h2>
+
+        <div class="ejemplo">
+            <h3>Verificar si usuario está autenticado</h3>
+            <div class="codigo">&lt;?php
+if (Autenticacion::estaAutenticado()) {
+    echo "Bienvenido, " . htmlspecialchars($_SESSION['nombre']);
+} else {
+    header('Location: /login.php');
+}
+?&gt;</div>
+        </div>
+
+        <div class="ejemplo">
+            <h3>Registrar nuevo usuario</h3>
+            <div class="codigo">&lt;?php
+if (Usuario::registrar('Juan Pérez', 'juan@example.com', 'ContraseñaSegura123')) {
+    echo "Registrado exitosamente";
+} else {
+    echo "Error: " . $_SESSION['error'];
+}
+?&gt;</div>
+        </div>
+
+        <div class="ejemplo">
+            <h3>Login con "Recordarme"</h3>
+            <div class="codigo">&lt;?php
+$recordarme = isset($_POST['recordarme']);
+if (Autenticacion::login('email@example.com', 'contraseña', $recordarme)) {
+    header('Location: /perfil.php');
+} else {
+    echo "Error: " . $_SESSION['error'];
+}
+?&gt;</div>
+        </div>
+
+        <div class="ejemplo">
+            <h3>Obtener sesiones activas</h3>
+            <div class="codigo">&lt;?php
+$sesiones = Autenticacion::obtenerSesionesActivas($_SESSION['usuario_id']);
+foreach ($sesiones as $sesion) {
+    echo "IP: " . $sesion['ip_address'] . "\n";
+}
+?&gt;</div>
+        </div>
+
+    </div>
+</body>
+</html>

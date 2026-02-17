@@ -1,0 +1,294 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║         SISTEMA DE AUTENTICACIÓN EN PHP 8 - GUÍA RÁPIDA DE INICIO          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+🚀 INSTALACIÓN EN 5 MINS RÁPIDOS
+═════════════════════════════════════════════════════════════════════════════
+
+PASO 1: Asegúrate de que XAMPP está corriendo
+───────────────────────────────────────────────
+□ Apache está iniciado
+□ MySQL está iniciado
+□ PHP está disponible
+
+
+PASO 2: Accede a la página de instalación
+───────────────────────────────────────────────
+URL: http://localhost/S6%20Sistema%20de%20Autenticaci%C3%B3n%20con%20Sesiones%2C%20Cookies%20y%20Testing/inicio/install.php
+
+O más corto, copia en el navegador:
+http://localhost/S6 Sistema de Autenticación con Sesiones, Cookies y Testing/inicio/install.php
+
+
+PASO 3: Inicializar la base de datos
+───────────────────────────────────────────────
+□ Haz clic en "Inicializar Base de Datos"
+□ Espera a que se cree la BD y tablas
+□ Se creará usuario demo automáticamente
+
+
+PASO 4: ¡Listo para usar!
+───────────────────────────────────────────────
+- Página de inicio: public/index.php
+- Registro: public/registro.php
+- Login: public/login.php (usa demo@example.com)
+- Perfil: public/perfil.php (después de autenticarte)
+
+
+═════════════════════════════════════════════════════════════════════════════
+📚 DOCUMENTACIÓN Y RECURSOS
+═════════════════════════════════════════════════════════════════════════════
+
+ARCHIVO                    DESCRIPCIÓN
+──────────────────────────────────────────────────────────────────────────
+INDEX.html               🏠 Página principal con todos los enlaces
+README.md                📖 Documentación completa (¡LÉELO!)
+FLUJO.html              📊 Diagramas de flujo del sistema
+TESTS.html              🧪 29 casos de prueba
+.env.example            ⚙️ Ejemplo de variables de entorno
+sql/consultas.sql       📋 Consultas útiles para la BD
+
+
+═════════════════════════════════════════════════════════════════════════════
+🔑 CREDENCIALES DE PRUEBA (Después de instalar)
+═════════════════════════════════════════════════════════════════════════════
+
+Email:       demo@example.com
+Contraseña:  DemoPassword123
+
+(También puedes crear tu propio usuario)
+
+
+═════════════════════════════════════════════════════════════════════════════
+🗂️ ESTRUCTURA DE ARCHIVOS
+═════════════════════════════════════════════════════════════════════════════
+
+inicio/
+├── INDEX.html                 ← 🏠 COMIENZA AQUÍ
+├── install.php                ← ⚙️ Instalar BD
+├── README.md                  ← 📖 Documentación
+├── FLUJO.html                 ← 📊 Diagramas
+├── TESTS.html                 ← 🧪 Tests
+├── QUICK_START.txt            ← 🚀 Este archivo
+│
+├── config/
+│   ├── config.php             ← Configuración global
+│   ├── database.php           ← Conexión a BD
+│   └── security.php           ← Seguridad avanzada
+│
+├── classes/
+│   ├── Usuario.php            ← Gestión de usuarios
+│   └── Autenticacion.php      ← Autenticación y sesiones
+│
+├── public/
+│   ├── index.php              ← Página de inicio
+│   ├── registro.php           ← Formulario de registro
+│   ├── login.php              ← Formulario de login
+│   ├── logout.php             ← Cerrar sesión
+│   └── perfil.php             ← Perfil de usuario
+│
+├── admin/
+│   └── sesiones.php           ← Panel de sesiones activas
+│
+├── templates/
+│   ├── header.php             ← Encabezado compartido
+│   └── footer.php             ← Pie de página
+│
+├── css/
+│   └── style.css              ← Estilos completos
+│
+├── js/
+│   └── main.js                ← Scripts JavaScript
+│
+└── sql/
+    └── consultas.sql          ← Consultas útiles
+
+
+═════════════════════════════════════════════════════════════════════════════
+⚡ PÁGINAS Y FUNCIONALIDADES
+═════════════════════════════════════════════════════════════════════════════
+
+PÁGINA                          DESCRIPCIÓN
+──────────────────────────────────────────────────────────────────────────
+public/index.php               Página de inicio (para todos)
+public/registro.php            Crear cuenta nueva
+public/login.php               Iniciar sesión (con opción Recordarme)
+public/perfil.php              👤 Perfil (solo autenticados)
+public/logout.php              Cerrar sesión
+admin/sesiones.php             ⚙️ Panel: Sesiones activas y auditoría
+
+
+═════════════════════════════════════════════════════════════════════════════
+🔐 CARACTERÍSTICAS DE SEGURIDAD
+═════════════════════════════════════════════════════════════════════════════
+
+✅ Contraseñas hasheadas con bcrypt (costo 12)
+✅ Sesiones regenerables automáticamente
+✅ Cookies HttpOnly (no accesibles desde JavaScript)
+✅ Cookies Secure (solo HTTPS en producción)
+✅ Cookie SameSite = Lax (protección CSRF)
+✅ Función "Recordarme" con tokens seguros (30 días)
+✅ Validación de IP y User-Agent en sesiones
+✅ Auditoría completa de intentos de login
+✅ Headers de seguridad HTTP
+✅ Rate limiting en login (5 intentos en 15 minutos)
+✅ Logout limpia completamente sesiones y cookies
+
+
+═════════════════════════════════════════════════════════════════════════════
+🧪 TESTING
+═════════════════════════════════════════════════════════════════════════════
+
+Abre TESTS.html para ver los 29 casos de prueba:
+
+- 5 tests de registro
+- 5 tests de login
+- 4 tests de sesiones
+- 3 tests de panel de administración
+- 2 tests de logout
+- 3 tests de cambio de contraseña
+- 4 tests de seguridad
+
+Marca cada test como completado cuando pase.
+
+
+═════════════════════════════════════════════════════════════════════════════
+🐛 TROUBLESHOOTING RÁPIDO
+═════════════════════════════════════════════════════════════════════════════
+
+PROBLEMA: "Error de conexión a la BD"
+SOLUCIÓN:
+  1. Abre config/config.php
+  2. Verifica: DB_HOST='localhost', DB_USER='root', DB_PASS=''
+  3. Asegúrate que MySQL está corriendo
+  4. Verifica que la BD 'autenticacion' existe
+
+PROBLEMA: "Las tablas no se crean"
+SOLUCIÓN:
+  1. Abre phpMyAdmin (http://localhost/phpmyadmin)
+  2. Crea manualmente la BD 'autenticacion'
+  3. Intenta nuevamente con install.php
+
+PROBLEMA: "Los datos del usuario no se guardan"
+SOLUCIÓN:
+  1. Verifica que la carpeta logs/ existe (crear si falta)
+  2. Comprueba permisos de la carpeta sessions/
+  3. Revisa error_log en config/config.php
+
+PROBLEMA: "Cookies no funcionan"
+SOLUCIÓN:
+  1. Verifica que PHP está configurado correctamente
+  2. Abre config/config.php
+  3. Cambia COOKIE_SECURE a false (development)
+
+
+═════════════════════════════════════════════════════════════════════════════
+📋 CONFIGURACIÓN OPCIONAL (.env)
+═════════════════════════════════════════════════════════════════════════════
+
+1. Copia .env.example a .env
+2. Ajusta los valores según tu entorno
+3. En config/config.php, usa $_ENV['VAR_NAME'] para acceder
+
+Ejemplo:
+  define('DB_HOST', $_ENV['DB_HOST'] ?? 'localhost');
+
+
+═════════════════════════════════════════════════════════════════════════════
+🚀 PASAR A PRODUCCIÓN
+═════════════════════════════════════════════════════════════════════════════
+
+CHECKLIST IMPORTANTE:
+
+□ Cambiar COOKIE_SECURE a true (en config/config.php)
+□ Usar HTTPS obligatorio en el servidor
+□ Aumentar PASSWORD_COST a 14 en config.php
+□ Usar variables de entorno para credenciales
+□ Configurar backups automáticos de la BD
+□ Revisar logs regularmente
+□ Habilitar un WAF (Web Application Firewall)
+□ Configurar rate limiting del servidor
+□ Usar SSL/TLS válido para HTTPS
+□ Ejecutar TODOS los tests antes de deploy
+
+
+═════════════════════════════════════════════════════════════════════════════
+📞 CONTACTO Y AYUDA
+═════════════════════════════════════════════════════════════════════════════
+
+DOCUMETACIÓN:
+  → INDEX.html        - Resumen general y accesos rápidos
+  → README.md         - Documentación completa (¡LEE ESTO!)
+  → FLUJO.html        - Diagramas de flujo
+  → TESTS.html        - Casos de prueba
+  → sql/consultas.sql - Consultas SQL útiles
+
+CÓDIGO:
+  → Todos los archivos están bien comentados
+  → Busca comentarios con /** */ para explicaciones
+  → Los nombres de variables/funciones son muy descriptivos
+
+
+═════════════════════════════════════════════════════════════════════════════
+⭐ CARACTERÍSTICAS PREMIOS
+═════════════════════════════════════════════════════════════════════════════
+
+Este sistema implementa las MEJORES PRÁCTICAS de seguridad en web:
+
+✓ OWASP Top 10 Protection
+✓ NIST Password Guidelines
+✓ NIST Session Management
+✓ Security Headers (HSTS, CSP, etc)
+✓ Password Hashing (bcrypt - NIST approved)
+✓ Secure Cookie Attributes
+✓ CSRF Protection
+✓ Rate Limiting
+✓ Audit Logging
+✓ Input Validation
+
+
+═════════════════════════════════════════════════════════════════════════════
+📊 ESTADÍSTICAS
+═════════════════════════════════════════════════════════════════════════════
+
+Líneas de código:      ~1500
+Archivos PHP:          8 archivos completos
+Clases:               2 clases (Usuario + Autenticacion)
+Tablas BD:            4 tablas
+Funciones:            50+ funciones
+Test Cases:           29 casos de prueba
+Documentación:        4 archivos (README, FLUJO, TESTS, QUICK_START)
+Ejemplo SQL:          30+ consultas útiles
+
+
+═════════════════════════════════════════════════════════════════════════════
+🎯 PRÓXIMOS PASOS
+═════════════════════════════════════════════════════════════════════════════
+
+1. Abre INDEX.html en el navegador
+2. Lee README.md completamente
+3. Ejecuta install.php para crear la BD
+4. Prueba todas las funcionalidades
+5. Ejecuta TODOS los test cases en TESTS.html
+6. Revisa FLUJO.html para entender la arquitectura
+7. Personaliza según tus necesidades
+8. Deploya a producción con confianza
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+¡COMENZAR AHORA!
+
+URL corta:
+http://localhost/S6*/inicio/INDEX.html
+
+O acceso directo:
+http://localhost/S6 Sistema de Autenticación con Sesiones, Cookies y Testing/inicio/INDEX.html
+
+═════════════════════════════════════════════════════════════════════════════
+
+Versión: 1.0.0
+Última actualización: Febrero 2026
+Licencia: MIT
+
+═════════════════════════════════════════════════════════════════════════════

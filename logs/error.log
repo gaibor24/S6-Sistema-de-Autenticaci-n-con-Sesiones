@@ -1,0 +1,12 @@
+[16-Feb-2026 21:49:53 America/Mexico_City] PHP Fatal error:  Uncaught TypeError: Database::obtenerUno(): Return value must be of type ?array, bool returned in C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\config\database.php:60
+Stack trace:
+#0 C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\classes\Usuario.php(150): Database->obtenerUno('SELECT id FROM ...', Array)
+#1 C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\classes\Usuario.php(61): Usuario::emailExiste('saulanthony18@g...')
+#2 C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\public\registro.php(57): Usuario::registrar('Anthony Saul Ga...', 'saulanthony18@g...', 'televicion0990')
+#3 {main}
+  thrown in C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\config\database.php on line 60
+[16-Feb-2026 21:59:25 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\install.php:1) in C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\config\config.php on line 48
+[16-Feb-2026 21:59:25 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\install.php:1) in C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\config\config.php on line 49
+[16-Feb-2026 21:59:25 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\install.php:1) in C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\config\config.php on line 50
+[16-Feb-2026 21:59:25 America/Mexico_City] PHP Warning:  Cannot modify header information - headers already sent by (output started at C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\install.php:1) in C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\config\config.php on line 51
+[16-Feb-2026 21:59:25 America/Mexico_City] PHP Warning:  Undefined array key "REQUEST_METHOD" in C:\xampp\htdocs\S6 Sistema de Autenticación con Sesiones, Cookies y Testing\inicio\install.php on line 18

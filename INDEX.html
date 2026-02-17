@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Autenticación - Documentación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            color: #2563eb;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        .version {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .card h2 {
+            color: #2563eb;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        .card li {
+            padding: 8px 0;
+            color: #666;
+            border-bottom: 1px solid #eee;
+        }
+        .card li:last-child {
+            border-bottom: none;
+        }
+        .card li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .btn:hover {
+            background: #1e40af;
+        }
+        .btn-secondary {
+            background: #059669;
+        }
+        .btn-secondary:hover {
+            background: #047857;
+        }
+        .btn-warning {
+            background: #f59e0b;
+        }
+        .btn-warning:hover {
+            background: #d97706;
+        }
+        .btn-danger {
+            background: #dc2626;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .info-panel {
+            background: #f0f4ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        .info-panel h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        .info-panel p {
+            color: #666;
+            margin: 8px 0;
+        }
+        .warning-panel {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        .warning-panel h3 {
+            color: #d97706;
+            margin-bottom: 10px;
+        }
+        .warning-panel p {
+            color: #92400e;
+        }
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 20px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .badge-green {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .badge-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Sistema de Autenticación PHP 8</h1>
+            <p>Implementación completa y segura de autenticación con sesiones y cookies</p>
+            <span class="version">Versión 1.0.0 | Febrero 2026</span>
+        </div>
+
+        <div class="info-panel">
+            <h3>🚀 Primeros Pasos</h3>
+            <p>1. Accede a <strong>/install.php</strong> para inicializar la base de datos</p>
+            <p>2. Crea tu usuario o usa demo@example.com / DemoPassword123</p>
+            <p>3. Explora todas las funcionalidades del sistema</p>
+        </div>
+
+        <div class="grid">
+            <!-- CARD: PÁGINAS PRINCIPALES -->
+            <div class="card">
+                <h2>🌐 Páginas Principales</h2>
+                <p>Accede a las páginas del sistema desde aquí</p>
+                <div class="btn-group">
+                    <a href="install.php" class="btn btn-warning">⚙️ Instalar BD</a>
+                    <a href="public/index.php" class="btn">🏠 Inicio</a>
+                    <a href="public/registro.php" class="btn btn-secondary">📝 Registro</a>
+                    <a href="public/login.php" class="btn">🔐 Login</a>
+                </div>
+            </div>
+
+            <!-- CARD: DOCUMENTACIÓN -->
+            <div class="card">
+                <h2>📚 Documentación</h2>
+                <p>Lee la documentación completa del proyecto</p>
+                <ul>
+                    <li>README.md - Guía completa</li>
+                    <li>FLUJO.html - Diagramas de flujo</li>
+                    <li>TESTS.html - Casos de prueba</li>
+                </ul>
+                <div class="btn-group">
+                    <a href="README.md" class="btn" style="margin-top: 10px;">📖 Leer Documentación</a>
+                    <a href="FLUJO.html" class="btn" style="margin-top: 10px;">📊 Ver Flujos</a>
+                    <a href="TESTS.html" class="btn" style="margin-top: 10px;">🧪 Tests</a>
+                </div>
+            </div>
+
+            <!-- CARD: CARACTERÍSTICAS -->
+            <div class="card">
+                <h2>✨ Características</h2>
+                <ul>
+                    <li>Autenticación segura con bcrypt</li>
+                    <li>Sesiones PHP con regeneración</li>
+                    <li>Cookies HttpOnly y Secure</li>
+                    <li>Función "Recordarme" (30 días)</li>
+                    <li>Panel de sesiones activas</li>
+                    <li>Auditoría completa de logins</li>
+                    <li>Perfil de usuario protegido</li>
+                    <li>Cambio de contraseña seguro</li>
+                </ul>
+            </div>
+
+            <!-- CARD: SEGURIDAD -->
+            <div class="card">
+                <h2>🛡️ Mecanismos de Seguridad</h2>
+                <ul>
+                    <li>Hashing bcrypt (costo 12)</li>
+                    <li>Regeneración de session ID</li>
+                    <li>Validación de IP/User-Agent</li>
+                    <li>Token binding en cookies</li>
+                    <li>Hash SHA256 con salt</li>
+                    <li>Headers de seguridad</li>
+                    <li>Rate limiting (5 intentos)</li>
+                    <li>Auditoría de accesos</li>
+                </ul>
+            </div>
+
+            <!-- CARD: ESTRUCTURA -->
+            <div class="card">
+                <h2>📁 Estructura del Proyecto</h2>
+                <p>Organización clara y modular</p>
+                <ul style="margin-bottom: 20px;">
+                    <li>config/ - Configuración</li>
+                    <li>classes/ - Clases PHP</li>
+                    <li>public/ - Páginas públicas</li>
+                    <li>admin/ - Panel admin</li>
+                    <li>templates/ - Plantillas</li>
+                    <li>css/ - Estilos</li>
+                    <li>sql/ - Consultas útiles</li>
+                </ul>
+                <a href="README.md#-estructura-del-proyecto" class="btn">Ver Estructura</a>
+            </div>
+
+            <!-- CARD: BASE DE DATOS -->
+            <div class="card">
+                <h2>🗄️ Base de Datos</h2>
+                <p>Tablas principales</p>
+                <ul>
+                    <li>usuarios - Datos de usuarios</li>
+                    <li>sesiones - Sesiones activas</li>
+                    <li>remember_tokens - Cookies "Recordarme"</li>
+                    <li>auditoria_login - Registro de intentos</li>
+                </ul>
+                <div class="btn-group" style="margin-top: 10px;">
+                    <a href="sql/consultas.sql" class="btn">📋 Ver Consultas SQL</a>
+                </div>
+            </div>
+
+            <!-- CARD: CLASE USUARIO -->
+            <div class="card">
+                <h2>👤 Clase Usuario</h2>
+                <p>Métodos principales</p>
+                <ul>
+                    <li>registrar() - Crear usuario</li>
+                    <li>obtenerPorEmail() - Buscar</li>
+                    <li>verificarContraseña() - Validar</li>
+                    <li>cambiarContraseña() - Actualizar</li>
+                    <li>validarEmail() - Validación</li>
+                </ul>
+                <p style="font-size: 0.9rem; color: #999; margin-top: 10px;">Ver en: classes/Usuario.php</p>
+            </div>
+
+            <!-- CARD: CLASE AUTENTICACIÓN -->
+            <div class="card">
+                <h2>🔐 Clase Autenticación</h2>
+                <p>Métodos principales</p>
+                <ul>
+                    <li>login() - Iniciar sesión</li>
+                    <li>logout() - Cerrar sesión</li>
+                    <li>estaAutenticado() - Verificar</li>
+                    <li>obtenerSesionesActivas() - Listar</li>
+                    <li>cerrarSesion() - Forzar cierre</li>
+                </ul>
+                <p style="font-size: 0.9rem; color: #999; margin-top: 10px;">Ver en: classes/Autenticacion.php</p>
+            </div>
+
+            <!-- CARD: CONFIGURACIÓN AVANZADA -->
+            <div class="card">
+                <h2>⚙️ Configuración</h2>
+                <p>Parámetros ajustables</p>
+                <ul>
+                    <li>SESSION_LIFETIME - Timeout sesión</li>
+                    <li>REMEMBER_LIFETIME - Duración cookie</li>
+                    <li>PASSWORD_ALGORITHM - Algoritmo hash</li>
+                    <li>COOKIE_SECURE - HTTPS requerido</li>
+                    <li>COOKIE_HTTPONLY - No accesible JS</li>
+                </ul>
+                <p style="font-size: 0.9rem; color: #999; margin-top: 10px;">Ver en: config/config.php</p>
+            </div>
+
+            <!-- CARD: TESTING -->
+            <div class="card">
+                <h2>🧪 Testing</h2>
+                <p>29 casos de prueba incluidos</p>
+                <ul>
+                    <li>Registro (5 tests)</li>
+                    <li>Login (5 tests)</li>
+                    <li>Sesiones (4 tests)</li>
+                    <li>Panel (3 tests)</li>
+                    <li>Logout (2 tests)</li>
+                    <li>Contraseña (3 tests)</li>
+                    <li>Seguridad (4 tests)</li>
+                </ul>
+                <a href="TESTS.html" class="btn" style="margin-top: 10px;">📋 Ver Tests</a>
+            </div>
+
+            <!-- CARD: SEGURIDAD EN PRODUCCIÓN -->
+            <div class="card">
+                <h2>🚀 Producción</h2>
+                <p>Checklist para deploy</p>
+                <ul>
+                    <li>Cambiar COOKIE_SECURE a true</li>
+                    <li>Usar variables de entorno</li>
+                    <li>Aumentar PASSWORD_COST a 14</li>
+                    <li>Habilitar HTTPS forzado</li>
+                    <li>Configurar backups automáticos</li>
+                    <li>Habilitar WAF</li>
+                    <li>Revisar logs regularmente</li>
+                </ul>
+            </div>
+
+            <!-- CARD: SOPORTE -->
+            <div class="card">
+                <h2>❓ Ayuda</h2>
+                <p>Recursos y referencias</p>
+                <ul>
+                    <li>Código bien comentado</li>
+                    <li>Ejemplos en README.md</li>
+                    <li>Documentación completa</li>
+                    <li>Diagramas de flujo</li>
+                    <li>Casos de prueba</li>
+                </ul>
+                <a href="README.md#troubleshooting" class="btn" style="margin-top: 10px;">🔧 Troubleshooting</a>
+            </div>
+        </div>
+
+        <div class="warning-panel">
+            <h3>⚠️ Importante</h3>
+            <p><strong>Antes de ir a producción:</strong></p>
+            <p>1. Ejecuta TODOS los test cases en TESTS.html</p>
+            <p>2. Configura la BD adecuadamente (respaldos, acceso remoto deshabilitado)</p>
+            <p>3. Cambia COOKIE_SECURE a true si usas HTTPS</p>
+            <p>4. Usa variables de entorno para credenciales sensibles</p>
+            <p>5. Habilita HTTPS obligatorio en el servidor</p>
+            <p>6. Configura backups automáticos</p>
+        </div>
+
+        <div class="info-panel">
+            <h3>📊 Estadísticas del Proyecto</h3>
+            <p><strong>Líneas de código:</strong> ~1500 líneas (PHP, HTML, CSS)</p>
+            <p><strong>Archivos:</strong> 17 archivos principales</p>
+            <p><strong>Clases:</strong> 2 clases (Usuario, Autenticacion)</p>
+            <p><strong>Tablas BD:</strong> 4 tablas con índices</p>
+            <p><strong>Test Cases:</strong> 29 casos de prueba</p>
+            <p><strong>Documentación:</strong> Completa con ejemplos</p>
+        </div>
+
+        <!-- GRID DE ACCESOS RÁPIDOS -->
+        <h2 style="color: white; margin-top: 40px; margin-bottom: 20px;">⚡ Accesos Rápidos</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <a href="install.php" class="card" style="text-decoration: none; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; text-align: center;">
+                <h3 style="color: white; margin-bottom: 10px;">⚙️ Instalar Base de Datos</h3>
+                <p style="color: rgba(255,255,255,0.9);">Inicializar tablas y crear usuario demo</p>
+            </a>
+            <a href="public/index.php" class="card" style="text-decoration: none; background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color: white; text-align: center;">
+                <h3 style="color: white; margin-bottom: 10px;">🏠 Página de Inicio</h3>
+                <p style="color: rgba(255,255,255,0.9);">Ver demo del sistema completo</p>
+            </a>
+            <a href="public/login.php" class="card" style="text-decoration: none; background: linear-gradient(135deg, #10b981 0%, #047857 100%); color: white; text-align: center;">
+                <h3 style="color: white; margin-bottom: 10px;">🔐 Iniciar Sesión</h3>
+                <p style="color: rgba(255,255,255,0.9);">Usar demo@example.com después de instalar</p>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Sistema de Autenticación en PHP 8 | Implementación Segura</p>
+            <p>Documentación: <a href="README.md" style="color: white; text-decoration: underline;">README.md</a> | 
+                Flujos: <a href="FLUJO.html" style="color: white; text-decoration: underline;">FLUJO.html</a> | 
+                Tests: <a href="TESTS.html" style="color: white; text-decoration: underline;">TESTS.html</a></p>
+        </div>
+    </div>
+</body>
+</html>

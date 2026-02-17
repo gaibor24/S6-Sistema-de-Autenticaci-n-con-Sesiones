@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Cases - Sistema de Autenticación</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+        }
+        .test-grupo {
+            margin: 30px 0;
+            border-left: 4px solid #2563eb;
+            padding-left: 20px;
+        }
+        .test-caso {
+            background: #f9fafb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 3px solid #ddd;
+        }
+        .test-caso.exitoso {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+        .test-caso.fallido {
+            border-left-color: #dc2626;
+            background: #fef2f2;
+        }
+        .test-caso h3 {
+            margin-top: 0;
+            color: #1f2937;
+        }
+        .pasos {
+            background: white;
+            padding: 10px;
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+        .pasos ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .pasos li {
+            margin: 5px 0;
+            color: #374151;
+        }
+        .esperado {
+            background: #dbeafe;
+            padding: 10px;
+            border-left: 3px solid #0ea5e9;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .codigo {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .checkbox {
+            display: inline-block;
+            margin-right: 30px;
+            margin-bottom: 10px;
+        }
+        .tabla-tests {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .tabla-tests th,
+        .tabla-tests td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .tabla-tests th {
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+        }
+        .tabla-tests tbody tr:hover {
+            background: #f5f5f5;
+        }
+        .resumen {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Cases - Sistema de Autenticación PHP 8</h1>
+
+        <div class="resumen">
+            <h2>Resumen de Testing</h2>
+            <p>
+                Este documento contiene todos los casos de prueba (test cases) para validar 
+                que el sistema de autenticación funciona correctamente en todos los escenarios.
+            </p>
+            <p>
+                <strong>Instrucciones:</strong> Ejecuta cada test y marca ✓ en la columna "Estado" cuando pase.
+            </p>
+        </div>
+
+        <!-- TESTS DE REGISTRO -->
+        <div class="test-grupo">
+            <h2>📝 Tests de Registro</h2>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-REG-001: Registro exitoso con datos válidos</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Acceder a /public/registro.php</li>
+                        <li>Completar formulario con datos válidos</li>
+                        <li>Nombre: "Usuario Test"</li>
+                        <li>Email: "test@example.com"</li>
+                        <li>Contraseña: "TestPassword123"</li>
+                        <li>Confirmar: "TestPassword123"</li>
+                        <li>Hacer clic en "Registrarse"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Se muestra mensaje "¡Registro exitoso!" y se redirige a login
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso fallido">
+                <h3>✗ TC-REG-002: Registrar con email duplicado</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Intentar registrar con email ya existente</li>
+                        <li>Email: "test@example.com" (del test anterior)</li>
+                        <li>Contraseña: "TestPassword123"</li>
+                        <li>Hacer clic en "Registrarse"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Mostrar error "El email ya está registrado"
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso fallido">
+                <h3>✗ TC-REG-003: Contraseña muy corta</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Acceder a /public/registro.php</li>
+                        <li>Ingresar contraseña: "123456" (6 caracteres)</li>
+                        <li>Hacer clic en "Registrarse"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Error "La contraseña debe tener al menos 8 caracteres"
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso fallido">
+                <h3>✗ TC-REG-004: Email inválido</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Intentar registrar con email: "invalidemail"</li>
+                        <li>Hacer clic en "Registrarse"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Error "El email no es válido"
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso fallido">
+                <h3>✗ TC-REG-005: Contraseñas no coinciden</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Contraseña: "TestPassword123"</li>
+                        <li>Confirmar: "DifferentPassword123"</li>
+                        <li>Hacer clic en "Registrarse"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Error "Las contraseñas no coinciden"
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTS DE LOGIN -->
+        <div class="test-grupo">
+            <h2>🔐 Tests de Login</h2>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-LOGIN-001: Login exitoso</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Acceder a /public/login.php</li>
+                        <li>Email: "test@example.com"</li>
+                        <li>Contraseña: "TestPassword123"</li>
+                        <li>NO marcar "Recordarme"</li>
+                        <li>Hacer clic en "Iniciar Sesión"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Redirige a /public/perfil.php con usuario autenticado
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-LOGIN-002: Login con "Recordarme"</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Acceder a /public/login.php</li>
+                        <li>Email: "test@example.com"</li>
+                        <li>Contraseña: "TestPassword123"</li>
+                        <li>Marcar "Recordarme en este dispositivo"</li>
+                        <li>Hacer clic en "Iniciar Sesión"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> 
+                    <ul>
+                        <li>Redirige a /public/perfil.php</li>
+                        <li>Se crea cookie "remember_me"</li>
+                        <li>Cookie válida 30 días</li>
+                        <li>Cookie es HttpOnly (no visible en JS)</li>
+                    </ul>
+                </div>
+                <div class="codigo">// En consola del navegador:
+document.cookie  // No debe mostrar remember_me</div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso fallido">
+                <h3>✗ TC-LOGIN-003: Email incorrecto</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Email: "noexiste@example.com"</li>
+                        <li>Contraseña: "TestPassword123"</li>
+                        <li>Hacer clic en "Iniciar Sesión"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Error genérico "Email o contraseña incorrectos"
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso fallido">
+                <h3>✗ TC-LOGIN-004: Contraseña incorrecta</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Email: "test@example.com"</li>
+                        <li>Contraseña: "WrongPassword123"</li>
+                        <li>Hacer clic en "Iniciar Sesión"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Error "Email o contraseña incorrectos"
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso fallido">
+                <h3>✗ TC-LOGIN-005: Campos vacíos</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Dejar campos vacíos</li>
+                        <li>Hacer clic en "Iniciar Sesión"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Se muestran errores de validación en los campos
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTS DE SESIÓN -->
+        <div class="test-grupo">
+            <h2>⚙️ Tests de Sesión</h2>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-SES-001: Acceso a página protegida estando autenticado</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Realizar login exitoso</li>
+                        <li>Acceder a /public/perfil.php</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Se carga la página de perfil correctamente
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-SES-002: Rechazo de acceso sin autenticación</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Sin estar autenticado</li>
+                        <li>Intentar acceder a /public/perfil.php</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Redirige a /public/login.php
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-SES-003: Restauración de sesión con cookie válida</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Hacer login con "Recordarme"</li>
+                        <li>Cerrar navegador completamente</li>
+                        <li>Volver a abrir el navegador</li>
+                        <li>Acceder a /public/perfil.php</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> 
+                    <ul>
+                        <li>Se restaura la sesión automáticamente</li>
+                        <li>No requiere volver a hacer login</li>
+                        <li>Se genera nuevo token de recordarme</li>
+                    </ul>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-SES-004: Información de sesión correcta</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Hacer login</li>
+                        <li>Acceder a /public/perfil.php</li>
+                        <li>Verificar información mostrada</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Se muestra:
+                    <ul>
+                        <li>Email del usuario: test@example.com</li>
+                        <li>Nombre del usuario: Usuario Test</li>
+                        <li>Fecha de registro correcta</li>
+                        <li>Session ID (primeros 20 caracteres)</li>
+                        <li>IP del cliente</li>
+                    </ul>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTS DE SESIONES ACTIVAS -->
+        <div class="test-grupo">
+            <h2>📊 Tests de Panel de Sesiones Activas</h2>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-PAD-001: Ver sesiones activas</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Hacer login</li>
+                        <li>Acceder a /admin/sesiones.php</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> 
+                    <ul>
+                        <li>Se muestran todas las sesiones activas</li>
+                        <li>Incluye IP, navegador, inicio, última actividad</li>
+                        <li>La sesión actual está marcada</li>
+                    </ul>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-PAD-002: Ver auditoría de logins</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>En /admin/sesiones.php</li>
+                        <li>Bajar hasta sección "Auditoría de Logins"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Se muestra tabla con:
+                    <ul>
+                        <li>Fecha/hora de cada intento</li>
+                        <li>Email intentado</li>
+                        <li>IP de origen</li>
+                        <li>Estado (✓ Exitoso o ✗ Fallido)</li>
+                        <li>Razón del fallo</li>
+                    </ul>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-PAD-003: Cerrar sesión remota</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Tener 2 sesiones activas</li>
+                        <li>En /admin/sesiones.php</li>
+                        <li>En la sesión que NO es actual, hacer clic "Cerrar"</li>
+                        <li>Confirmar la acción</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> 
+                    <ul>
+                        <li>Se muestra mensaje "Sesión cerrada exitosamente"</li>
+                        <li>La sesión desaparece de la lista</li>
+                        <li>Se actualiza la BD</li>
+                    </ul>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTS DE LOGOUT -->
+        <div class="test-grupo">
+            <h2>👋 Tests de Logout</h2>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-LOGOUT-001: Logout exitoso</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Estar autenticado</li>
+                        <li>Hacer clic en "Cerrar Sesión"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> 
+                    <ul>
+                        <li>Se muestra mensaje "Sesión cerrada correctamente"</li>
+                        <li>Redirige a /public/login.php</li>
+                        <li>Cookie remember_me se elimina</li>
+                        <li>Session se destruye</li>
+                    </ul>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-LOGOUT-002: No poder acceder después de logout</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Hacer logout</li>
+                        <li>Intentar acceder a /public/perfil.php</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Redirige nuevamente a /public/login.php
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTS DE CAMBIO DE CONTRASEÑA -->
+        <div class="test-grupo">
+            <h2>🔑 Tests de Cambio de Contraseña</h2>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-PASS-001: Cambio de contraseña exitoso</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Estar autenticado en /public/perfil.php</li>
+                        <li>Hacer clic en "Cambiar Contraseña"</li>
+                        <li>Contraseña Actual: "TestPassword123"</li>
+                        <li>Nueva Contraseña: "NewPassword456"</li>
+                        <li>Confirmar: "NewPassword456"</li>
+                        <li>Hacer clic en "Actualizar Contraseña"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Se muestra "Tu contraseña ha sido actualizada correctamente"
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-PASS-002: Login con nueva contraseña</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Hacer logout</li>
+                        <li>Hacer login con nueva contraseña: "NewPassword456"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Login exitoso, redirige a perfil
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso fallido">
+                <h3>✗ TC-PASS-003: Contraseña actual incorrecta</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>En cambio de contraseña</li>
+                        <li>Contraseña Actual: "WrongPassword"</li>
+                        <li>Nueva: "AnotherPassword789"</li>
+                        <li>Hacer clic en "Actualizar"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Error "Contraseña anterior incorrecta"
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTS DE SEGURIDAD -->
+        <div class="test-grupo">
+            <h2>🛡️ Tests de Seguridad</h2>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-SEG-001: Validar headers de seguridad</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Abrir Developer Tools (F12)</li>
+                        <li>Ir a Network</li>
+                        <li>Recargar página</li>
+                        <li>Seleccionar la solicitud principal</li>
+                        <li>Revisar Response Headers</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Se deben ver estos headers:
+                    <ul>
+                        <li>X-Content-Type-Options: nosniff</li>
+                        <li>X-Frame-Options: SAMEORIGIN</li>
+                        <li>X-XSS-Protection: 1; mode=block</li>
+                    </ul>
+                </div>
+                <div class="codigo">// En consola del navegador:
+fetch('/').then(r => {
+    console.log(r.headers.get('X-Content-Type-Options'));
+    console.log(r.headers.get('X-Frame-Options'));
+});</div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-SEG-002: Cookie HttpOnly no accesible desde JS</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Hacer login con "Recordarme"</li>
+                        <li>Abrir DevTools</li>
+                        <li>Consola → escribir: document.cookie</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> No aparece "remember_me" en document.cookie
+                    (porque es HttpOnly)
+                </div>
+                <div class="codigo">document.cookie
+// No debe aparecer: remember_me=...</div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-SEG-003: IP se registra en auditoría</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Hacer login fallido (con contraseña incorrecta)</li>
+                        <li>Ir a /admin/sesiones.php</li>
+                        <li>Ver tabla de auditoría</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> Se registra:
+                    <ul>
+                        <li>IP correcta del cliente</li>
+                        <li>User-Agent del navegador</li>
+                        <li>Estado "Fallido"</li>
+                        <li>Razón "Contraseña incorrecta"</li>
+                    </ul>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+
+            <div class="test-caso exitoso">
+                <h3>✓ TC-SEG-004: Contraseñas hasheadas (verificar en BD)</h3>
+                <div class="pasos">
+                    <strong>Pasos:</strong>
+                    <ol>
+                        <li>Abrir phpMyAdmin</li>
+                        <li>Seleccionar BD "autenticacion"</li>
+                        <li>Tabla "usuarios"</li>
+                        <li>Ver contenido de la columna "contraseña"</li>
+                    </ol>
+                </div>
+                <div class="esperado">
+                    <strong>Resultado Esperado:</strong> 
+                    <ul>
+                        <li>Contraseñas NO son texto plano</li>
+                        <li>Son hashes bcrypt (comienzan con $2y$)</li>
+                        <li>Cada hash es único</li>
+                        <li>Longitud ~60 caracteres</li>
+                    </ul>
+                </div>
+                <div class="codigo">// Ejemplo de hash bcrypt:
+$2y$12$R9h/cIPz0...más caracteres</div>
+                <div class="checkbox">
+                    <label><input type="checkbox"> Completado</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA RESUMEN -->
+        <h2 style="margin-top: 40px;">📋 Resumen de Tests</h2>
+        <table class="tabla-tests">
+            <thead>
+                <tr>
+                    <th>ID Test</th>
+                    <th>Descripción</th>
+                    <th>Categoría</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TC-REG-001 a 005</td>
+                    <td>Registro de usuarios (5 tests)</td>
+                    <td>Registro</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>TC-LOGIN-001 a 005</td>
+                    <td>Login de usuarios (5 tests)</td>
+                    <td>Login</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>TC-SES-001 a 004</td>
+                    <td>Validación de sesiones (4 tests)</td>
+                    <td>Sesiones</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>TC-PAD-001 a 003</td>
+                    <td>Panel de sesiones (3 tests)</td>
+                    <td>Panel Admin</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>TC-LOGOUT-001 a 002</td>
+                    <td>Logout de usuarios (2 tests)</td>
+                    <td>Logout</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>TC-PASS-001 a 003</td>
+                    <td>Cambio de contraseña (3 tests)</td>
+                    <td>Contraseña</td>
+                    <td>☐</td>
+                </tr>
+                <tr>
+                    <td>TC-SEG-001 a 004</td>
+                    <td>Validaciones de seguridad (4 tests)</td>
+                    <td>Seguridad</td>
+                    <td>☐</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="resumen" style="margin-top: 40px;">
+            <h3>Total de Tests: 29</h3>
+            <p>Ejecuta todos los tests y marca los que pasen. Todos deberían estar completados antes de desplegar a producción.</p>
+        </div>
+
+    </div>
+</body>
+</html>
